@@ -1,0 +1,93 @@
+done :
+read excel file
+store it in data structure
+make db connection ( maria db vector database)
+store the extracted data in  maria db
+
+todo
+add user field (optional as of now)
+build analytics service:
+  - summary -  done
+  - spend monthwise/ category wise
+  - max spending
+  - add api to upload file -done
+
+
+-details in table:
+    transaction category : groceries ,food ,entertainment etc
+    transaction type: debit credit
+
+
+   todo:
+   worflow for creating queries to fetch data
+
+   controller -> intent service -> query execution service -> query maker -
+
+
+points to be noted:
+considering only category as of now so whenever question where did i spend most on, it shoudld be wrt to a category
+anaylytics
+
+1) totalspend
+    How much did I spend on groceries last month?   type(total,top) category(groceries ,food)  date range
+    How much did I spend this month?
+    Total grocery expense?
+    How much did I spend on food last week?
+
+
+2)top categories/merchants
+    What did I spend the most on?    aggregation(max,min) category date range
+    Which category costs me the most?
+
+3) trends
+    Did I spend more this month than last month?  comparision query(can work with both top n and total )example
+     hwo have my top3 spend categories has changes over last year ,month etc/
+    How has my food spending changed?
+    Which week was the most expensive?
+
+// ai maybe
+4) Anomaly / unusual spend
+
+   👉 AnalyticsService (detect) + AIService (explain)
+    Any unusual transactions?
+    Where did I overspend?
+    Show suspicious spending
+
+5)  Summary / advice
+    👉 AnalyticsService (data) + AIService (insight)
+    Summarize my spending
+    Where can I save money?
+    What are my bad spending habits?
+
+
+
+
+Now use embeddings only for semantic search queries, such as:
+
+“show all food delivery transactions”
+“show transactions related to health”
+“find all entertainment expenses”
+“show convenience purchases”
+“show education-related payments”
+
+
+total_spend =
+trend = compare
+
+{
+  "queryType": "ANALYTICAL",
+  "metric": "TOTAL_SPEND",
+  "category": "Groceries",
+  "startDate": "2026-03-01",
+  "endDate": "2026-03-31",
+  "topN": null,
+  "transactionType": "DEBIT"
+}
+
+take query : feed to ai
+get the json object
+
+create query using the json object and call the service
+
+and get data
+
